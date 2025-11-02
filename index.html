@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ray Oliveira — Links</title>
+  <meta name="description" content="Link-in-bio com estilo clean e botões que abrem o WhatsApp com mensagens personalizadas." />
+  <meta name="theme-color" content="#f6f2ea" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f6f2ea;
+      --surface: #fffdfa;
+      --ink: #2d2a26;
+      --muted: #7b736b;
+      --accent: #c8b69b;
+      --accent-strong:#b09a78;
+      --ring: rgba(176,154,120,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+    *,*:before,*:after{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0}
+    body{
+      background:radial-gradient(120% 90% at 50% 0%, #fff 0%, var(--bg) 70%);
+      color:var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      display:flex;flex-direction:column;align-items:center;
+      padding:0;margin:0;min-height:100vh;
+    }
+    .wrap{width:100%;max-width:960px;padding:16px}
+
+    /* Hero */
+    .hero{display:flex;flex-direction:column;align-items:center;gap:12px;margin:30px 0 24px;text-align:center}
+    .portrait{
+      width:120px;height:120px;border-radius:20px;object-fit:cover;
+      box-shadow: var(--shadow);background:#eee
+    }
+    .name{font-size:clamp(22px,6vw,36px);font-weight:600;letter-spacing:.3px;margin:0}
+    .name strong{font-weight:700}
+    .role{letter-spacing:.35em;color:var(--muted);font-weight:600;font-size:12px}
+
+    /* Grid */
+    .grid{display:flex;flex-direction:column;gap:18px;width:100%}
+
+    /* Card */
+    .card{display:flex;flex-direction:column;align-items:center;gap:14px;
+      background:linear-gradient(180deg,#ffffff,var(--surface));
+      border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:20px;box-shadow:var(--shadow)
+    }
+    .card[aria-disabled="true"]{opacity:.6;filter:saturate(.6);pointer-events:none}
+
+    .card-media{width:100%;height:auto;max-height:240px;border-radius:14px;object-fit:cover;border:1px solid rgba(0,0,0,.06)}
+    .title{font-size:22px;margin:.2rem 0 .25rem}
+    .desc{margin:0 0 12px;color:var(--muted);font-size:15px}
+
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:700;
+      border:1px solid rgba(0,0,0,.06);background:#efe7d7;color:#5b4d39;transition:.2s transform,.2s box-shadow;font-size:14px}
+    .cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .cta:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+    .cta[aria-disabled="true"]{cursor:not-allowed;opacity:.7}
+
+    /* Responsivo */
+    @media (min-width:720px){
+      .card{flex-direction:row;justify-content:space-between;align-items:center}
+      .card img{width:240px;height:180px}
+    }
+    @media (min-width:1024px){.card img{width:280px;height:200px}}
+
+    /* Prefers reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .cta{transition:none}
+    }
+
+    /* Rodapé */
+    .footer{margin:20px 0;text-align:center;color:var(--muted);font-size:12px}
+    .brand{color:#8f7a58;font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="portrait" src="4.jpg" width="120" height="120" alt="Foto da profissional Ray Oliveira" loading="lazy" decoding="async" />
+      <h1 class="name">RAY <strong>OLIVEIRA</strong><span></span></h1>
+      <div class="role" aria-label="Personal trainer">P E R S O N A L</div>
+    </header>
+
+    <section class="grid" id="cards" aria-label="Lista de serviços e contatos"></section>
+
+    <p class="footer">Feito por <span class="brand">Nexus Web Design</span></p>
+  </main>
+
+  <script>
+    const CARDS = [
+      {
+        title: "Treino Online Personalizado",
+        desc: "Treine de onde estiver, com acompanhamento direto meu.",
+        ctaLabel: "Entre em contato",
+        image: "1.jpg",
+        phone: "5521973121443",
+        message: "Oi Ray! Tenho interesse no Treino Online Personalizado e quero saber mais sobre como funciona.",
+        status: "ativo"
+      },
+      {
+        title: "Treino + Nutri (com a Vanessa)",
+        desc: "Consultoria completa: treino e alimentação alinhados pra resultados reais.",
+        ctaLabel: "Entre em contato",
+        image: "3.jpg",
+        phone: "5521973121443",
+        message: "Oi Ray! Quero saber mais sobre a Consultoria Treino + Alimentação com você e a Vanessa Nutricionista.",
+        status: "ativo"
+      },
+      {
+        title: "Aulas de Pilates ao vivo (em breve)",
+        desc: "Movimento e bem-estar direto da sua casa.",
+        ctaLabel: "Em breve",
+        image: "2.jpg",
+        phone: "5521973121443",
+        message: "Oi Ray! Vi sobre as Aulas de Pilates ao vivo e quero saber quando vão começar!",
+        status: "breve"
+      }
+    ];
+
+    function buildWhatsLink(phone, text){
+    const digits = String(phone).replace(/\D+/g, '');         // só dígitos
+    const encoded = encodeURIComponent(text || '');           // mensagem codificada
+    return `https://wa.me/${digits}?text=${encoded}`;         // use wa.me
+  }
+
+  const grid = document.getElementById('cards');
+
+  CARDS.forEach(card => {
+    const isBreve = card.status === 'breve';
+    const href = isBreve ? null : buildWhatsLink(card.phone, card.message);
+
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.setAttribute('aria-disabled', String(isBreve));
+    el.setAttribute('aria-label', card.title);
+
+    const textBlock = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = card.title;
+
+    const desc = document.createElement('p');
+    desc.className = 'desc';
+    desc.textContent = card.desc;
+
+    textBlock.appendChild(title);
+    textBlock.appendChild(desc);
+
+    if (!isBreve) {
+      const link = document.createElement('a');
+      link.className = 'cta';
+      link.href = href;
+
+      // ✅ NÃO abrir em nova aba: evita perder o ?text= no iOS/Safari
+      // link.target = '_self'; // (padrão, pode omitir)
+      link.rel = 'noopener';   // opcional
+
+      link.setAttribute('aria-label', `${card.ctaLabel} via WhatsApp para ${card.title}`);
+      link.textContent = card.ctaLabel;
+
+      // Força navegação na MESMA aba (bom para iOS)
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.assign(href);
+      });
+
+      textBlock.appendChild(link);
+
+      // Facilita clicar no card todo (mesma lógica)
+      el.addEventListener('click', (e) => {
+        if(!(e.target.closest && e.target.closest('a.cta'))){
+          window.location.assign(href);
+        }
+      });
+    } else {
+      const btn = document.createElement('button');
+      btn.className = 'cta';
+      btn.setAttribute('aria-disabled', 'true');
+      btn.setAttribute('title', 'Em breve');
+      btn.type = 'button';
+      btn.textContent = card.ctaLabel;
+      textBlock.appendChild(btn);
+    }
+
+    const img = document.createElement('img');
+    img.className = 'card-media';
+    img.alt = 'Imagem ilustrativa do serviço';
+    img.src = card.image;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    el.appendChild(textBlock);
+    el.appendChild(img);
+    grid.appendChild(el);
+  });
+</script>
+</body>
+</html>
+
